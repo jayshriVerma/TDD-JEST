@@ -140,7 +140,7 @@ Snapshots:   0 total
 Time:        0.845 s, estimated 1 s
 ```
 
-Fourth TDD cycle
+### Fourth TDD cycle
 
 Invalid Postcode
  - Not mocking the filesystem
@@ -149,8 +149,7 @@ Invalid Postcode
 
 Now Mocking the Python file contents in test file.
 ```
-
- PASS  ./registration.test.js
+PASS  ./registration.test.js
   Teen registration
     √ should return an error when the forename is blank (4 ms)
     √ should return an error when the surname is blank (1 ms)
@@ -160,3 +159,9 @@ Now Mocking the Python file contents in test file.
 Test Suites: 1 passed, 1 total
 Tests:       4 passed, 4 total
 ```
+### Fifth TDD cycle
+
+Successful registration
+test the successful scenario
+- If valid all add the fullname to register.txt
+- write the test first, which failed because we haven't implemented writing to the file

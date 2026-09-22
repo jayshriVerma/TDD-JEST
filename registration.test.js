@@ -1,6 +1,7 @@
 const fs = require('fs');
 
 const { processRegistration } = require('./registration');
+const { validPostcodes } = require('./berkshire_info.py');
 
 jest.mock('fs');
 
@@ -75,5 +76,21 @@ describe('Teen registration', () => {
             errorCode: 'INVALID_POSTCODE',
             message: 'Postcode is not within the Berkshire area'
         });
+    });
+
+    test('should add full name to register.txt when registration is valid', () => {
+
+        processRegistration({
+            forename: 'John',
+            surname: 'Smith',
+            dateOfBirth: '2010-05-01',
+            postcode: validPostcodes[0]
+        });
+
+        expect(fs.appendFileSync).toHaveBeenCalledWith(
+            'register.txt',
+            'John Smith\n',
+            'utf8'
+        );
     });
 });
