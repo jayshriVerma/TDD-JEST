@@ -65,6 +65,20 @@ function processRegistration(registration) {
             message: 'Postcode is not within the Berkshire area'
         };
     }
+
+    const fullName =
+        `${registration.forename} ${registration.surname}`;
+
+    fs.appendFileSync(
+        'register.txt',
+        `${fullName}\n`,
+        'utf8'
+    );
+
+    return {
+        success: true,
+        fullName
+    };
 }
 
 module.exports = {

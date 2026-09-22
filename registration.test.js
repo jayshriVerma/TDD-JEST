@@ -1,7 +1,6 @@
 const fs = require('fs');
 
 const { processRegistration } = require('./registration');
-const { validPostcodes } = require('./berkshire_info.py');
 
 jest.mock('fs');
 
@@ -80,11 +79,16 @@ describe('Teen registration', () => {
 
     test('should add full name to register.txt when registration is valid', () => {
 
-        processRegistration({
+        const result = processRegistration({
             forename: 'John',
             surname: 'Smith',
             dateOfBirth: '2010-05-01',
-            postcode: validPostcodes[0]
+            postcode: "BR1 1AA"
+        });
+
+        expect(result).toEqual({
+        success: true,
+        fullName: 'John Smith'
         });
 
         expect(fs.appendFileSync).toHaveBeenCalledWith(

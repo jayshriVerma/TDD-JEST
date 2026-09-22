@@ -161,7 +161,50 @@ Tests:       4 passed, 4 total
 ```
 ### Fifth TDD cycle
 
-Successful registration
+Successful registration</br>
 test the successful scenario
-- If valid all add the fullname to register.txt
+- If valid all add the fullname to register.txt(mocking)
 - write the test first, which failed because we haven't implemented writing to the file
+### Mocking behaviour
+valid unit-test approach because test controls its dependencies
+So successful registration test essentially proves:
+Given valid registration details, the system returns success and requests that the applicant's full name is appended to register.txt.
+It doesn't need to physically create the file. Jest replaces appendFileSync() with a mock function. Therefore, no physical file is created.
+```
+                 Jest Test
+                     │
+        ┌────────────┴────────────┐
+        │                         │
+ mock readFileSync          mock appendFileSync
+        │                         │
+        ▼                         ▼
+ "BR1 1AA..."              Nothing written
+        │                         │
+        └──────────┬──────────────┘
+                   ▼
+           processRegistration()
+                   │
+                   ▼
+              Test result
+```
+
+
+#### After implementing the logic for successful registration
+```
+PASS  ./registration.test.js
+  Teen registration
+    √ should return an error when the forename is blank (4 ms)
+    √ should return an error when the surname is blank (1 ms)
+    √ should return an error when applicant is not a teenager (2 ms)
+    √ should return an error when postcode is not in Berkshire (2 ms)
+    √ should add full name to register.txt when registration is valid (2 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       5 passed, 5 total
+Snapshots:   0 total
+Time:        0.758 s, estimated 1 s
+Ran all test suites.
+```
+### Learning Reflection
+
+Through this assignment, I learned how to apply the TDD approach by writing tests first and then developing the code to make them pass. I enjoyed the hands-on experience and gained a better understanding of Jest, testing, and the RED-GREEN-REFACTOR cycle.
