@@ -1,0 +1,60 @@
+### ASSESSMENT
+I run a Berkshire-based charity for teenagers and want to build a back-end
+registration program that does the following:
+
+TDD IN ACTION // CODING EXERCISE
+1. Take in inputs for forename, surname, date of birth, and postcode
+2. Check if when processing a registration request:
+    - a. They are a valid teenager (aged 13-19)
+    - b. It is a valid name (no blank fields)
+    - c. The postcode is listed in berkshire_info.py
+3. If valid, add their full name to a text file called register.txt
+4. If not valid, return an error code and descriptive message
+
+
+### Scenario
+- Validates that forename and surname are not blank.
+- Validates the applicant is a teenager (for example, age 13–19 inclusive).
+- Validates the postcode exists in the data sourced from berkshire_info.py.
+- Appends the full name to register.txt when all validations pass.
+- verify that invalid registrations return a structured error response containing both an error code and a descriptive message
+
+
+## Setting up project and instructions
+check node version and npm version
+### Run cmd to create package.json
+npm init -y 
+#### install jest as dev dependency
+npm install --save-dev jest
+#### configure jest
+open package.json change scripts section to 
+    ```
+    "scripts": {
+    "test": "jest"
+    }
+    ```
+#### Run the test
+npm test
+
+**Approach:**
+
+RED:
+1. create the registration.test.js with only one test
+2. run npm test
+3. you should get a failure, similar to
+```
+FAIL  ./registration.test.js
+    
+Cannot find module './registration'
+```
+This is the RED stage of TDD
+
+```
+RED
+ ↓
+Write failing test
+```
+We haven't implemented anything yet.
+We have written our first test before writing the production code.
+
+

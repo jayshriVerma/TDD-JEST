@@ -1,0 +1,15 @@
+# Use LF line endings for text files
+* text=auto eol=lf
+
+# JavaScript / JSON
+*.js text eol=lf
+*.json text eol=lf
+
+# Git configuration files
+*.gitignore text eol=lf
+*.gitattributes text eol=lf
+
+# adding this file so that git treats these as text files and store them using LF line endings
+# add .gitattributes to overcome this warning
+warning: in the working copy of 'package-lock.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'package.json', LF will be replaced by CRLF the next time Git touches it
