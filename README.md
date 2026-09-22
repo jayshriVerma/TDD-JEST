@@ -73,6 +73,7 @@ REFACTOR:
 At this stage looking at code and improve it </br>
 Instead of only checking forename is blank, considering whitespace as well.</br>The test should still pass.
 ### First TDD cycle
+Blank forename
 ```
        ┌───────────────┐
        │ Write a test  │
@@ -96,3 +97,8 @@ Instead of only checking forename is blank, considering whitespace as well.</br>
                │
                └──────────→ Next test
 ```
+### Second TDD cycle
+Blank surname</br>
+Add test for blank surname, then run npm test-> test fail
+add code for that in registration.js, make the test pass</br>
+RED -> GREEN

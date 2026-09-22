@@ -7,6 +7,13 @@ function processRegistration(registration) {
             message: 'Forename is required'
         };
     }
+    if (!registration.surname || registration.surname.trim() === '') {
+        return {
+            success: false,
+            errorCode: 'INVALID_SURNAME',
+            message: 'Surname is required'
+        };
+    }
 }
 
 module.exports = {

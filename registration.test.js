@@ -18,4 +18,20 @@ describe('Teen registration', () => {
         });
     });
 
+    test('should return an error when the surname is blank', () => {
+
+        const result = processRegistration({
+            forename: 'John',
+            surname: '',
+            dateOfBirth: '2010-05-01',
+            postcode: 'BR1 1AA'
+        });
+
+        expect(result).toEqual({
+            success: false,
+            errorCode: 'INVALID_SURNAME',
+            message: 'Surname is required'
+        });
+
+    });
 });
