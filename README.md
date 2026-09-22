@@ -67,3 +67,32 @@ GREEN:
     √ should return an error when the forename is blank (4 ms)
 ```
 RED -> GREEN completed
+
+REFACTOR:
+
+At this stage looking at code and improve it </br>
+Instead of only checking forename is blank, considering whitespace as well.</br>The test should still pass.
+### First TDD cycle
+```
+       ┌───────────────┐
+       │ Write a test  │
+       └───────┬───────┘
+               ↓
+             RED
+               ↓
+       ┌───────────────┐
+       │ Write minimum │
+       │ production    │
+       │ code          │
+       └───────┬───────┘
+               ↓
+            GREEN
+               ↓
+       ┌───────────────┐
+       │   Refactor    │
+       └───────┬───────┘
+               ↓
+             GREEN
+               │
+               └──────────→ Next test
+```

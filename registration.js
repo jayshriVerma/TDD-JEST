@@ -1,6 +1,6 @@
 function processRegistration(registration) {
 
-    if (registration.forename === '') {
+    if (!registration.forename || registration.forename.trim() === '') {
         return {
             success: false,
             errorCode: 'INVALID_FORENAME',
