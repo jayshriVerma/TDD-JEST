@@ -115,7 +115,7 @@ Time:        0.742 s, estimated 1 s
 Ran all test suites.
 ```
 ### Third TDD cycle
-Teenager Validation
+Teenager Validation </br>
 Add test for age validation, then run npm test, that should fail
 ```
   ● Teen registration › should return an error when applicant is not a teenager
@@ -139,3 +139,10 @@ Tests:       3 passed, 3 total
 Snapshots:   0 total
 Time:        0.845 s, estimated 1 s
 ```
+
+Fourth TDD cycle
+
+Invalid Postcode
+ - Not mocking the filesystem
+ - Add code to check the postcode belongs to berkshire_info.py
+ - test to check postcode not belongs to berkshire

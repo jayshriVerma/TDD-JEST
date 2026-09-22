@@ -50,4 +50,19 @@ describe('Teen registration', () => {
        });
     });
 
+    test('should return an error when postcode is not in Berkshire', () => {
+
+        const result = processRegistration({
+            forename: 'John',
+            surname: 'Smith',
+            dateOfBirth: '2010-05-01',
+            postcode: 'ZZ99 9ZZ'
+        });
+
+        expect(result).toEqual({
+            success: false,
+            errorCode: 'INVALID_POSTCODE',
+            message: 'Postcode is not within the Berkshire area'
+        });
+    });
 });

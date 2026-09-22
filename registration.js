@@ -1,3 +1,16 @@
+const fs = require('fs');
+
+function getValidPostcodes() {
+    const fileContent = fs.readFileSync(
+        './berkshire_info.py',
+        'utf8'
+    );
+
+    const matches = [...fileContent.matchAll(/"([^"]+)"/g)];
+
+    return matches.map(match => match[1]);
+}
+
 function calculateAge(dateOfBirth) {
     const birthDate = new Date(dateOfBirth);
     const today = new Date();
@@ -10,7 +23,8 @@ function calculateAge(dateOfBirth) {
         monthDifference < 0 ||
         (monthDifference === 0 &&
          today.getDate() < birthDate.getDate())
-    ) {
+    ) 
+    {
         age--;
     }
 
@@ -42,9 +56,16 @@ function processRegistration(registration) {
             message: 'Applicant must be between 13 and 19 years old'
         };
     }
+    const validPostcodes = getValidPostcodes();
+
+    if (!validPostcodes.includes(registration.postcode)) {
+        return {
+            success: false,
+            errorCode: 'INVALID_POSTCODE',
+            message: 'Postcode is not within the Berkshire area'
+        };
+    }
 }
-
-
 
 module.exports = {
     processRegistration
