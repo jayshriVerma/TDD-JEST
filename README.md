@@ -146,3 +146,17 @@ Invalid Postcode
  - Not mocking the filesystem
  - Add code to check the postcode belongs to berkshire_info.py
  - test to check postcode not belongs to berkshire
+
+Now Mocking the Python file contents in test file.
+```
+
+ PASS  ./registration.test.js
+  Teen registration
+    √ should return an error when the forename is blank (4 ms)
+    √ should return an error when the surname is blank (1 ms)
+    √ should return an error when applicant is not a teenager (2 ms)
+    √ should return an error when postcode is not in Berkshire (2 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       4 passed, 4 total
+```

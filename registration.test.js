@@ -1,4 +1,8 @@
+const fs = require('fs');
+
 const { processRegistration } = require('./registration');
+
+jest.mock('fs');
 
 describe('Teen registration', () => {
 
@@ -51,6 +55,13 @@ describe('Teen registration', () => {
     });
 
     test('should return an error when postcode is not in Berkshire', () => {
+        fs.readFileSync.mockReturnValue(`
+            VALID_POSTCODES = [
+                "BR1 1AA",
+                "BR1 2BB",
+                "BR1 3CC"
+            ]
+        `);
 
         const result = processRegistration({
             forename: 'John',
