@@ -125,4 +125,17 @@ Add test for age validation, then run npm test, that should fail
     Expected: {"errorCode": "NOT_A_TEENAGER", "message": "Applicant must be between 13 and 19 years old", "success": false}
     Received: undefined
 ```
+Add code for age validation in registration.js to make the test pass
 
+```
+ PASS  ./registration.test.js
+  Teen registration
+    √ should return an error when the forename is blank (4 ms)
+    √ should return an error when the surname is blank (2 ms)
+    √ should return an error when applicant is not a teenager (4 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       3 passed, 3 total
+Snapshots:   0 total
+Time:        0.845 s, estimated 1 s
+```
