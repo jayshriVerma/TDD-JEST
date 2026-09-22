@@ -102,3 +102,27 @@ Blank surname</br>
 Add test for blank surname, then run npm test-> test fail
 add code for that in registration.js, make the test pass</br>
 RED -> GREEN
+```
+ PASS  ./registration.test.js
+  Teen registration
+    √ should return an error when the forename is blank (5 ms)
+    √ should return an error when the surname is blank (1 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       2 passed, 2 total
+Snapshots:   0 total
+Time:        0.742 s, estimated 1 s
+Ran all test suites.
+```
+### Third TDD cycle
+Teenager Validation
+Add test for age validation, then run npm test, that should fail
+```
+  ● Teen registration › should return an error when applicant is not a teenager
+
+    expect(received).toEqual(expected) // deep equality
+
+    Expected: {"errorCode": "NOT_A_TEENAGER", "message": "Applicant must be between 13 and 19 years old", "success": false}
+    Received: undefined
+```
+

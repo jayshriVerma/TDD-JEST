@@ -32,6 +32,22 @@ describe('Teen registration', () => {
             errorCode: 'INVALID_SURNAME',
             message: 'Surname is required'
         });
-
     });
+
+    test('should return an error when applicant is not a teenager', () => {
+
+        const result = processRegistration({
+            forename: 'John',
+            surname: 'Smith',
+            dateOfBirth: '2000-05-01',
+            postcode: 'BR1 1AA'
+        });
+
+        expect(result).toEqual({
+            success: false,
+            errorCode: 'NOT_A_TEENAGER',
+        message: 'Applicant must be between 13 and 19 years old'
+       });
+    });
+
 });
