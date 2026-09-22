@@ -5,9 +5,9 @@ registration program that does the following:
 TDD IN ACTION // CODING EXERCISE
 1. Take in inputs for forename, surname, date of birth, and postcode
 2. Check if when processing a registration request:
-    - a. They are a valid teenager (aged 13-19)
-    - b. It is a valid name (no blank fields)
-    - c. The postcode is listed in berkshire_info.py
+    -  They are a valid teenager (aged 13-19)
+    -  It is a valid name (no blank fields)
+    -  The postcode is listed in berkshire_info.py
 3. If valid, add their full name to a text file called register.txt
 4. If not valid, return an error code and descriptive message
 
@@ -57,4 +57,13 @@ Write failing test
 We haven't implemented anything yet.
 We have written our first test before writing the production code.
 
-
+GREEN:
+1. Add registration.js 
+2. Define the function
+3. Write the minimal code, to make the test pass
+```
+ PASS  ./registration.test.js
+  Teen registration
+    √ should return an error when the forename is blank (4 ms)
+```
+RED -> GREEN completed
